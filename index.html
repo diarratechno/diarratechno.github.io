@@ -422,6 +422,12 @@
     @media (max-width: 860px) { .diag-grid { grid-template-columns: 1fr; } .check-list { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 580px) { .check-list { grid-template-columns: 1fr; } .download-card, .online-diag-card, .browser-diag { padding: 20px; } .browser-actions { flex-direction: column; } .small-btn { width: 100%; justify-content: center; } }
 
+    /* À propos */
+    .about-body { max-width: 720px; }
+    .about-body p { margin: 0 0 18px; color: var(--muted); font-size: 1.08rem; }
+    .about-body p:last-child { margin-bottom: 0; }
+    .about-sign { font-weight: 700; color: var(--ink); }
+
     /* Paiement */
     .payment { background: var(--surface); border-top: 1px solid var(--line); }
     .payment .section-head { margin-bottom: 34px; }
@@ -731,6 +737,7 @@
     <a href="#ordinateurs" data-i18n="navComputers">Ordinateurs</a>
     <a href="#diagnostic" data-i18n="navDiagnostic">Diagnostic PC</a>
     <a href="#paiement" data-i18n="navPayment">Paiement</a>
+    <a href="#a-propos" data-i18n="navAbout">À propos</a>
     <button type="button" id="navChatOpen" style="background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:.94rem;color:inherit;cursor:pointer;" data-i18n="navChat">Discuter en ligne</button>
     <a class="email-mini" href="mailto:diarratechno75@proton.me">diarratechno75@proton.me</a>
     <a class="phone-mini" href="tel:+15142967099" aria-label="Appeler au 514 296 7099">
@@ -1071,6 +1078,24 @@
       </div>
     </section>
 
+    <section class="about" id="a-propos" aria-labelledby="a-propos-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="aboutEyebrow">À propos</p>
+            <h2 id="a-propos-title" data-i18n="aboutTitle">À propos de DIARRATECHNO</h2>
+          </div>
+          <p data-i18n="aboutP1">Bonjour, je suis Mamadou, technicien en soutien informatique diplômé (DEP), basé à Québec. J'ai créé DIARRATECHNO pour aider les gens d'ici — particuliers, familles et petites entreprises — à régler leurs problèmes d'ordinateur simplement, en français et sans jargon.</p>
+        </div>
+        <div class="about-body">
+          <p data-i18n="aboutP2">Mon approche est honnête : je vous explique ce qui ne va pas en mots simples, je vous annonce le prix avant de commencer, et je ne fais aucun travail sans votre accord. Vous pouvez même commencer par un diagnostic gratuit en ligne, directement sur ce site, avant de dépenser quoi que ce soit.</p>
+          <p data-i18n="aboutP3">Je me déplace à Québec et dans les environs (Sainte-Foy, Charlesbourg, Beauport, Lévis), et je peux aussi vous aider à distance. Ordinateur lent, virus, Windows qui ne démarre plus, pièces à remplacer, sauvegarde de vos fichiers : je m'en occupe avec soin, comme si c'était le mien.</p>
+          <p data-i18n="aboutP4">Au plaisir de vous dépanner !</p>
+          <p class="about-sign" data-i18n="aboutSign">— Mamadou, DIARRATECHNO</p>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-panel">
         <div class="contact-copy">
@@ -1172,6 +1197,14 @@
         navComputers: 'Computers',
         navDiagnostic: 'PC Diagnostic',
         navPayment: 'Payment',
+        navAbout: 'About',
+        aboutEyebrow: 'About',
+        aboutTitle: 'About DIARRATECHNO',
+        aboutP1: 'Hello, I\'m Mamadou, a certified IT support technician (DEP) based in Québec City. I founded DIARRATECHNO to help people here — individuals, families and small businesses — solve their computer problems simply, in plain language and without jargon.',
+        aboutP2: 'My approach is honest: I explain what\'s wrong in simple words, I tell you the price before starting, and I never do any work without your approval. You can even start with a free online diagnostic, right on this site, before spending anything.',
+        aboutP3: 'I travel across Québec City and the surrounding area (Sainte-Foy, Charlesbourg, Beauport, Lévis), and I can also help you remotely. Slow computer, viruses, Windows that won\'t start, parts to replace, backing up your files: I take care of it as if it were my own.',
+        aboutP4: 'Looking forward to helping you!',
+        aboutSign: '— Mamadou, DIARRATECHNO',
         payEyebrow: 'Payment',
         payTitle: 'Simple, secure payment',
         payText: 'In Canada: Interac e-Transfer. From Europe and worldwide: PayPal (card or PayPal account). From Africa: Wise, Western Union or MoneyGram. Prices are in Canadian dollars. For remote service, a 50% deposit is requested before work begins; the balance is due on completion.',
