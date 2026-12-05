@@ -393,6 +393,13 @@
     @media (max-width: 860px) { .diag-grid { grid-template-columns: 1fr; } .check-list { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 580px) { .check-list { grid-template-columns: 1fr; } .download-card, .online-diag-card, .browser-diag { padding: 20px; } .browser-actions { flex-direction: column; } .small-btn { width: 100%; justify-content: center; } }
 
+    /* Paiement */
+    .payment { background: var(--surface); border-top: 1px solid var(--line); }
+    .payment .section-head { margin-bottom: 34px; }
+    .pay-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .pay-note { margin: 0; color: var(--muted); font-size: .98rem; }
+    @media (max-width: 580px) { .pay-actions .button { width: 100%; } }
+
     .contact { padding-bottom: 38px; }
     .contact-panel {
       background: var(--accent-soft);
@@ -694,6 +701,7 @@
     <a href="#services" data-i18n="navServices">Services</a>
     <a href="#ordinateurs" data-i18n="navComputers">Ordinateurs</a>
     <a href="#diagnostic" data-i18n="navDiagnostic">Diagnostic PC</a>
+    <a href="#paiement" data-i18n="navPayment">Paiement</a>
     <button type="button" id="navChatOpen" style="background:none;border:0;padding:0;font:inherit;font-weight:700;font-size:.94rem;color:inherit;cursor:pointer;" data-i18n="navChat">Discuter en ligne</button>
     <a class="email-mini" href="mailto:diarratechno75@proton.me">diarratechno75@proton.me</a>
     <a class="phone-mini" href="tel:+15142967099" aria-label="Appeler au 514 296 7099">
@@ -976,6 +984,25 @@
       </div>
     </section>
 
+    <section class="payment" id="paiement" aria-labelledby="paiement-title">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow" data-i18n="payEyebrow">Paiement</p>
+            <h2 id="paiement-title" data-i18n="payTitle">Paiement simple et sécurisé</h2>
+          </div>
+          <p data-i18n="payText">Au Canada : virement Interac. Depuis l'Europe et le reste du monde : PayPal (carte ou compte PayPal). Depuis l'Afrique : Wise, Western Union ou MoneyGram. Les prix sont en dollars canadiens. Pour un service à distance, un acompte de 50 % est demandé avant de commencer; le solde à la fin du travail.</p>
+        </div>
+        <div class="pay-actions">
+          <a class="button primary" href="https://www.paypal.com" target="_blank" rel="noopener noreferrer" data-i18n-text="payBtn">
+            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>
+            Payer avec PayPal
+          </a>
+          <p class="pay-note" data-i18n="payNote">Pour Interac, Wise, Western Union ou MoneyGram : appelez le 514 296-7099 ou écrivez à diarratechno75@proton.me, et DIARRATECHNO vous donne les coordonnées exactes pour le paiement.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap contact-panel">
         <div class="contact-copy">
@@ -1045,6 +1072,12 @@
         navServices: 'Services',
         navComputers: 'Computers',
         navDiagnostic: 'PC Diagnostic',
+        navPayment: 'Payment',
+        payEyebrow: 'Payment',
+        payTitle: 'Simple, secure payment',
+        payText: 'In Canada: Interac e-Transfer. From Europe and worldwide: PayPal (card or PayPal account). From Africa: Wise, Western Union or MoneyGram. Prices are in Canadian dollars. For remote service, a 50% deposit is requested before work begins; the balance is due on completion.',
+        payBtn: 'Pay with PayPal',
+        payNote: 'For Interac, Wise, Western Union or MoneyGram: call 514 296-7099 or email diarratechno75@proton.me, and DIARRATECHNO will give you the exact payment details.',
         navChat: 'Chat online',
         heroEyebrow: 'DIARRATECHNO · Computer repair',
         heroTitle: 'Your computer, <span class="accent">back up and running.</span>',
