@@ -741,50 +741,103 @@
 
     /* ===== Animations douces (activées seulement si html.anim, posé par le script d'en-tête) ===== */
 
-    /* Entrée du hero : fondu + légère montée, en cascade */
+    /* Entrée du hero (~1 s) : le titre glisse depuis la gauche en fondu,
+       le sous-titre et les boutons suivent en cascade bien visible,
+       la photo entre avec un zoom doux (scale 1.08 → 1) */
     @keyframes riseIn {
-      from { opacity: 0; transform: translateY(22px); }
+      from { opacity: 0; transform: translateY(30px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-56px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
     @keyframes photoSettle {
-      from { transform: scale(1.06); }
+      from { transform: scale(1.08); }
       to { transform: scale(1); }
     }
-    html.anim .hero-copy > * { animation: riseIn .8s cubic-bezier(.22, .61, .36, 1) both; }
-    html.anim .hero-copy > *:nth-child(2) { animation-delay: .1s; }
-    html.anim .hero-copy > *:nth-child(3) { animation-delay: .2s; }
-    html.anim .hero-copy > *:nth-child(4) { animation-delay: .3s; }
-    html.anim .hero-photo { animation: riseIn .9s cubic-bezier(.22, .61, .36, 1) .12s both; }
-    html.anim .hero-photo img { animation: photoSettle 1.6s ease-out both; }
+    @keyframes heroPhotoIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    html.anim .hero-copy .eyebrow { animation: riseIn .7s cubic-bezier(.22, .61, .36, 1) both; }
+    html.anim .hero-copy h1 { animation: slideFromLeft 1s cubic-bezier(.22, .61, .36, 1) .08s both; }
+    html.anim .hero-copy .lead { animation: riseIn .9s cubic-bezier(.22, .61, .36, 1) .32s both; }
+    html.anim .hero-copy .cta-row { animation: riseIn .9s cubic-bezier(.22, .61, .36, 1) .55s both; }
+    html.anim .hero-photo { animation: heroPhotoIn 1s ease .15s both; }
+    html.anim .hero-photo img { animation: photoSettle 1.2s ease-out both; }
+
+    /* Accent animé discret dans le fond du hero : un halo accent qui dérive
+       lentement derrière le texte, perceptible dès l'ouverture de la page.
+       Statique (halo doux seulement) si les animations ne sont pas activées. */
+    .hero { position: relative; overflow: hidden; }
+    .hero::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      top: -190px;
+      left: -130px;
+      width: 580px;
+      height: 580px;
+      border-radius: 50%;
+      background: radial-gradient(circle, color-mix(in srgb, var(--accent) 17%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 45%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      right: 38%;
+      bottom: -150px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      border: 2px solid color-mix(in srgb, var(--signal) 20%, transparent);
+      pointer-events: none;
+    }
+    .hero-copy, .hero-photo { position: relative; z-index: 1; }
+    @keyframes heroGlowDrift {
+      from { transform: translate(0, 0) scale(1); opacity: .75; }
+      to { transform: translate(80px, 46px) scale(1.16); opacity: 1; }
+    }
+    @keyframes heroRingDrift {
+      from { transform: translate(0, 0); }
+      to { transform: translate(-34px, -26px); }
+    }
+    html.anim .hero::before { animation: heroGlowDrift 9s ease-in-out infinite alternate; }
+    html.anim .hero::after { animation: heroRingDrift 11s ease-in-out infinite alternate; }
 
     /* Apparition au défilement : l'état masqué n'existe que sous html.anim,
        donc le contenu reste visible si JavaScript échoue */
     html.anim .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1);
+      transform: translateY(40px) scale(.97);
+      transition: opacity .8s ease, transform .8s cubic-bezier(.22, .61, .36, 1);
+      will-change: opacity, transform;
     }
-    html.anim .reveal.in { opacity: 1; transform: none; }
+    html.anim .reveal.in { opacity: 1; transform: translateY(0) scale(1); }
     /* Pendant la courte transition d'apparition, le survol garde la priorité
        (le script retire ensuite les classes .reveal/.in, ce qui rend la main aux règles normales) */
-    html.anim .reveal.in.service:hover, html.anim .reveal.in.service:focus-visible { transform: translateY(-2px); }
-    html.anim .reveal.in.machine:hover { transform: translateY(-5px); }
-    html.anim .reveal.in.download-card:hover, html.anim .reveal.in.online-diag-card:hover { transform: translateY(-4px); }
+    html.anim .reveal.in.service:hover, html.anim .reveal.in.service:focus-visible { transform: translateY(-8px) scale(1); }
+    html.anim .reveal.in.machine:hover { transform: translateY(-8px) scale(1); }
+    html.anim .reveal.in.download-card:hover, html.anim .reveal.in.online-diag-card:hover { transform: translateY(-8px) scale(1); }
 
-    /* Survols : légère élévation et ombre douce */
-    .service { transition: background-color .25s ease, transform .25s ease, box-shadow .25s ease; }
-    .service:hover, .service:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(16, 34, 32, .13); }
-    .machine { transition: transform .3s ease, box-shadow .3s ease; }
-    .machine:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    /* Survols : élévation franche (~8px), ombre prononcée et mise en valeur */
+    .service { transition: background-color .25s ease, transform .3s ease, box-shadow .3s ease; }
+    .service .service-num { transition: transform .3s ease, color .3s ease; display: inline-block; }
+    .service:hover, .service:focus-visible { transform: translateY(-8px); box-shadow: 0 22px 44px rgba(16, 34, 32, .22); }
+    .service:hover .service-num, .service:focus-visible .service-num { transform: scale(1.3); color: var(--signal); }
+    .machine { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .machine:hover { transform: translateY(-8px); box-shadow: 0 26px 54px rgba(16, 34, 32, .24); border-color: var(--accent); }
     .button { transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .22s ease, box-shadow .22s ease; }
-    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 34, 32, .16); }
-    .button:active { transform: translateY(0); box-shadow: none; }
+    .button:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 14px 30px rgba(16, 34, 32, .22); }
+    .button:active { transform: translateY(0) scale(1); box-shadow: none; }
     .machine-detail-btn { transition: background-color .18s ease, color .18s ease, transform .22s ease, box-shadow .22s ease; }
-    .machine-detail-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 34, 32, .16); }
+    .machine-detail-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 10px 24px rgba(16, 34, 32, .16); }
     .download-btn { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .22s ease, box-shadow .22s ease; }
-    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .22); }
-    .download-card, .online-diag-card { transition: transform .3s ease, box-shadow .3s ease; }
-    .download-card:hover, .online-diag-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(0, 0, 0, .26); }
+    .download-btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 10px 24px rgba(0, 0, 0, .22); }
+    .download-card, .online-diag-card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+    .download-card:hover, .online-diag-card:hover { transform: translateY(-8px); box-shadow: 0 24px 48px rgba(0, 0, 0, .32); border-color: var(--accent); }
     .small-btn { transition: opacity .18s ease, transform .22s ease; }
     .small-btn:hover { transform: translateY(-1px); }
     .contact-link { transition: transform .22s ease; }
@@ -812,6 +865,36 @@
       50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--signal) 10%, transparent); }
     }
     .chat-launcher .chat-dot { animation: dotPulse 2.4s ease-in-out infinite; }
+
+    /* Éléments animés continus, discrets : badge « Nouveau » qui pulse doucement */
+    @keyframes badgePulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--signal) 45%, transparent); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 7px color-mix(in srgb, var(--signal) 0%, transparent); }
+    }
+    html.anim .online-diag-card .new-badge { animation: badgePulse 2.2s ease-in-out infinite; }
+
+    /* Soulignement animé sous les titres de sections : la barre accent se
+       déploie quand la section apparaît à l'écran (classe .is-visible posée
+       par le script d'apparition et conservée ensuite). Sans animation
+       (pas de JS ou animations réduites), la barre est simplement visible. */
+    .section-head h2, .process-copy h2, .contact-copy h2 { position: relative; padding-bottom: 14px; }
+    .section-head h2::after, .process-copy h2::after, .contact-copy h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 72px;
+      height: 4px;
+      background: var(--accent);
+    }
+    html.anim .section-head h2::after, html.anim .process-copy h2::after, html.anim .contact-copy h2::after {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform .8s cubic-bezier(.22, .61, .36, 1) .25s;
+    }
+    html.anim .section-head.is-visible h2::after,
+    html.anim .process-copy.is-visible h2::after,
+    html.anim .contact-panel.is-visible .contact-copy h2::after { transform: scaleX(1); }
   </style>
 </head>
 <body>
@@ -1992,17 +2075,18 @@
       var targets = document.querySelectorAll(
         '.section-head, .service, .machine, .machines-note, .diag-intro, .check-list, ' +
         '.diag-step, .download-card, .online-diag-card, .diag-note, .browser-diag, ' +
-        '.step, .note, .pay-actions, .about-body, .contact-panel'
+        '.step, .note, .pay-actions, .about-body, .contact-panel, .process-copy'
       );
       if (!targets.length || !('IntersectionObserver' in window)) return;
 
-      /* Petit décalage en cascade entre éléments d'un même groupe (services, cartes, étapes…) */
+      /* Décalage en cascade bien visible (~120 ms) entre éléments d'un même
+         groupe (services, cartes d'une même rangée, étapes…) */
       var groups = [];
       function staggerDelay(el) {
         for (var i = 0; i < groups.length; i++) {
           if (groups[i].parent === el.parentNode) {
             groups[i].count += 1;
-            return Math.min(groups[i].count, 3) * 70;
+            return Math.min(groups[i].count, 4) * 120;
           }
         }
         groups.push({ parent: el.parentNode, count: 0 });
@@ -2016,10 +2100,12 @@
       });
 
       /* Une fois l'apparition terminée, on retire les classes d'animation :
-         l'élément redevient un élément normal, ses effets de survol ont toute leur force */
+         l'élément redevient un élément normal, ses effets de survol ont toute leur force.
+         La classe .is-visible, elle, reste : elle garde le soulignement animé
+         des titres de sections déployé. */
       function markIn(el) {
         if (el.classList.contains('in')) return;
-        el.classList.add('in');
+        el.classList.add('in', 'is-visible');
         var clean = function () {
           el.classList.remove('reveal', 'in');
           el.style.transitionDelay = '';
@@ -2030,9 +2116,13 @@
             clean();
           }
         });
-        setTimeout(clean, 1400);
+        setTimeout(clean, 2200);
       }
 
+      /* Déclenchement robuste : seuil bas et marge réduite, pour que
+         l'animation se joue dès que l'élément entre dans l'écran — y compris
+         les éléments déjà visibles au chargement (page restaurée défilée :
+         IntersectionObserver les signale immédiatement). */
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -2040,7 +2130,7 @@
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
       list.forEach(function (el) { io.observe(el); });
 
       /* Filet de sécurité : si rien ne défile, tout devient visible après 1,2 s.
