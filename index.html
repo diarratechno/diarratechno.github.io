@@ -12,6 +12,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>DIARRATECHNO — Dépannage informatique</title>
+  <script>
+    /* Active les animations seulement si l'appareil les accepte et si le navigateur peut observer le défilement.
+       Sans JavaScript ou en mode « animations réduites », aucun contenu n'est masqué : tout reste visible. */
+    (function () {
+      var ok = false;
+      try {
+        ok = 'IntersectionObserver' in window &&
+          !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      } catch (e) { ok = false; }
+      if (ok) document.documentElement.classList.add('anim');
+    })();
+  </script>
   <style>
     :root {
       color-scheme: light dark;
@@ -726,6 +738,80 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
     }
+
+    /* ===== Animations douces (activées seulement si html.anim, posé par le script d'en-tête) ===== */
+
+    /* Entrée du hero : fondu + légère montée, en cascade */
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes photoSettle {
+      from { transform: scale(1.06); }
+      to { transform: scale(1); }
+    }
+    html.anim .hero-copy > * { animation: riseIn .8s cubic-bezier(.22, .61, .36, 1) both; }
+    html.anim .hero-copy > *:nth-child(2) { animation-delay: .1s; }
+    html.anim .hero-copy > *:nth-child(3) { animation-delay: .2s; }
+    html.anim .hero-copy > *:nth-child(4) { animation-delay: .3s; }
+    html.anim .hero-photo { animation: riseIn .9s cubic-bezier(.22, .61, .36, 1) .12s both; }
+    html.anim .hero-photo img { animation: photoSettle 1.6s ease-out both; }
+
+    /* Apparition au défilement : l'état masqué n'existe que sous html.anim,
+       donc le contenu reste visible si JavaScript échoue */
+    html.anim .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .7s ease, transform .7s cubic-bezier(.22, .61, .36, 1);
+    }
+    html.anim .reveal.in { opacity: 1; transform: none; }
+    /* Pendant la courte transition d'apparition, le survol garde la priorité
+       (le script retire ensuite les classes .reveal/.in, ce qui rend la main aux règles normales) */
+    html.anim .reveal.in.service:hover, html.anim .reveal.in.service:focus-visible { transform: translateY(-2px); }
+    html.anim .reveal.in.machine:hover { transform: translateY(-5px); }
+    html.anim .reveal.in.download-card:hover, html.anim .reveal.in.online-diag-card:hover { transform: translateY(-4px); }
+
+    /* Survols : légère élévation et ombre douce */
+    .service { transition: background-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+    .service:hover, .service:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(16, 34, 32, .13); }
+    .machine { transition: transform .3s ease, box-shadow .3s ease; }
+    .machine:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .button { transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .22s ease, box-shadow .22s ease; }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 34, 32, .16); }
+    .button:active { transform: translateY(0); box-shadow: none; }
+    .machine-detail-btn { transition: background-color .18s ease, color .18s ease, transform .22s ease, box-shadow .22s ease; }
+    .machine-detail-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(16, 34, 32, .16); }
+    .download-btn { transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .22s ease, box-shadow .22s ease; }
+    .download-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, .22); }
+    .download-card, .online-diag-card { transition: transform .3s ease, box-shadow .3s ease; }
+    .download-card:hover, .online-diag-card:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(0, 0, 0, .26); }
+    .small-btn { transition: opacity .18s ease, transform .22s ease; }
+    .small-btn:hover { transform: translateY(-1px); }
+    .contact-link { transition: transform .22s ease; }
+    .contact-link:hover { transform: translateX(4px); }
+    .chat-chip { transition: border-color .18s ease, color .18s ease, transform .18s ease; }
+    .chat-chip:hover { transform: translateY(-1px); }
+
+    /* Ouverture douce de la fenêtre de détail et du panneau de discussion */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .detail-overlay:not([hidden]) { animation: fadeIn .25s ease; }
+    .detail-overlay:not([hidden]) .detail-modal { animation: modalIn .32s cubic-bezier(.22, .61, .36, 1); }
+    .chat-panel:not([hidden]) { animation: panelIn .3s cubic-bezier(.22, .61, .36, 1); }
+
+    /* Point du bouton de discussion : pulsation très douce */
+    @keyframes dotPulse {
+      0%, 100% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--signal) 28%, transparent); }
+      50% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--signal) 10%, transparent); }
+    }
+    .chat-launcher .chat-dot { animation: dotPulse 2.4s ease-in-out infinite; }
   </style>
 </head>
 <body>
@@ -1895,6 +1981,85 @@
       if (closeBtn) closeBtn.addEventListener('click', closeDetail);
       if (diagBtn) diagBtn.addEventListener('click', function () { closeDetail(); });
       window.addEventListener('diarra-langchange', function () { if (currentId && !overlay.hidden) fill(currentId); });
+    })();
+  </script>
+  <script>
+    /* ===== Apparition douce des sections et des cartes au défilement =====
+       Ne fait rien si le mode animation n'est pas actif (html.anim absent) :
+       le contenu reste alors simplement visible, comme avant. */
+    (function () {
+      if (!document.documentElement.classList.contains('anim')) return;
+      var targets = document.querySelectorAll(
+        '.section-head, .service, .machine, .machines-note, .diag-intro, .check-list, ' +
+        '.diag-step, .download-card, .online-diag-card, .diag-note, .browser-diag, ' +
+        '.step, .note, .pay-actions, .about-body, .contact-panel'
+      );
+      if (!targets.length || !('IntersectionObserver' in window)) return;
+
+      /* Petit décalage en cascade entre éléments d'un même groupe (services, cartes, étapes…) */
+      var groups = [];
+      function staggerDelay(el) {
+        for (var i = 0; i < groups.length; i++) {
+          if (groups[i].parent === el.parentNode) {
+            groups[i].count += 1;
+            return Math.min(groups[i].count, 3) * 70;
+          }
+        }
+        groups.push({ parent: el.parentNode, count: 0 });
+        return 0;
+      }
+
+      var list = Array.prototype.slice.call(targets);
+      list.forEach(function (el) {
+        el.classList.add('reveal');
+        el.style.transitionDelay = staggerDelay(el) + 'ms';
+      });
+
+      /* Une fois l'apparition terminée, on retire les classes d'animation :
+         l'élément redevient un élément normal, ses effets de survol ont toute leur force */
+      function markIn(el) {
+        if (el.classList.contains('in')) return;
+        el.classList.add('in');
+        var clean = function () {
+          el.classList.remove('reveal', 'in');
+          el.style.transitionDelay = '';
+        };
+        el.addEventListener('transitionend', function handler(e) {
+          if (e.propertyName === 'transform') {
+            el.removeEventListener('transitionend', handler);
+            clean();
+          }
+        });
+        setTimeout(clean, 1400);
+      }
+
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            markIn(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      list.forEach(function (el) { io.observe(el); });
+
+      /* Filet de sécurité : si rien ne défile, tout devient visible après 1,2 s.
+         Tant que le visiteur fait défiler la page, le délai se repousse (jusqu'à 20 s),
+         pour laisser les apparitions au défilement se produire normalement. */
+      var startedAt = Date.now();
+      var safetyTimer = null;
+      function revealAll() {
+        list.forEach(markIn);
+        io.disconnect();
+      }
+      function armSafety() {
+        if (safetyTimer) clearTimeout(safetyTimer);
+        safetyTimer = setTimeout(revealAll, 1200);
+      }
+      armSafety();
+      window.addEventListener('scroll', function () {
+        if (Date.now() - startedAt < 20000) armSafety();
+      }, { passive: true });
     })();
   </script>
 </body>
